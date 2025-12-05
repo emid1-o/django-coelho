@@ -1,0 +1,20 @@
+.filmeLogger {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+}
+
+h1 {
+    align-self: center;
+}
+
+table, th, td {
+  border: 1px solid black;
+  border-collapse: collapse;
+  padding: 8px;
+}
+
+.acoes {
+  display: flex;
+  margin-top: 10px;
+}

@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<head><title>Deletar Diretor</title></head>
+<body>
+    <h1>Tem certeza?</h1>
+    <p>Você quer deletar o diretor "{{ director.name }}"?</p>
+    
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit">Deletar</button>
+        <a href="{% url 'index' %}">Voltar</a>
+    </form>
+</body>
+</html>

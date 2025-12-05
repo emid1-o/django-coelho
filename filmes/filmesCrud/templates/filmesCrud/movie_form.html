@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <title>Gerenciar Filme</title>
+    </head>
+<body>
+    <h1>Filme</h1>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <div class="">
+            <label for="{{ form.movie_name.id_for_label }}">Nome do Filme:</label>
+            {{ form.movie_name }}
+            <div class="erro">{{ form.movie_name.errors }}</div>
+        </div>
+
+        <br>
+
+        <div class="">
+            <label for="{{ form.pub_date.id_for_label }}">Ano de Lançamento:</label>
+            {{ form.pub_date }}
+            <div class="erro">{{ form.pub_date.errors }}</div>
+        </div>
+
+        <br>
+
+        <div class="">
+            <label for="{{ form.director_name.id_for_label }}">Diretor:</label>
+            {{ form.director_name }}
+            <div class="erro">{{ form.director_name.errors }}</div>
+        </div>
+
+        <br>
+        
+        <button type="submit">Salvar Filme</button>
+        <a href="{% url 'index' %}">Cancelar</a>
+    </form>
+</body>
+</html>

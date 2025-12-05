@@ -1,0 +1,66 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'filmesCrud/style.css' %}">
+</head>
+
+<body>
+    <div class="filmeLogger">
+        <h1>MovieLogger</h1>
+        <h2>Filmes</h2>
+        <a href="{% url 'create_movie' %}">Adicionar Novo Filme</a>
+        <table id="first">
+            <thead>
+                <tr>
+                    <th>Nome do filme</th>
+                    <th>Diretor</th>
+                    <th>Ano de lançamento</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for movie in movies_list %}
+                <tr>
+                    <td>{{ movie.movie_name }}</td>
+                    <td>{{ movie.director_name }}</td>
+                    <td>{{ movie.pub_date }}</td>
+                    <td><a class=acoes href="{% url 'delete_movie' movie.id %}">Deletar</a> <a class="acoes" href="{% url 'update_movie' movie.id %}">Editar</a></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <div class="filmeLogger">
+        <h2>Diretores</h2>
+        <a href="{% url 'create_director' %}">Adicionar novo diretor</a>
+        <table id="first">
+            <thead>
+                <tr>
+                    <th>Nome do diretor</th>
+                    <th>Quantidade de filmes</th>
+                    <th>Idade</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for director in directors_list %}
+                <tr>
+                    <td>{{ director.name }}</td>
+                    <td>{{ director.movies_made }}</td>
+                    <td>{{ director.director_age }}</td>
+                    <td><a class=acoes href="{% url 'delete_director' director.id %}">Deletar</a> <a class="acoes" href="{% url 'update_director' director.id %}">Editar</a></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+
+</html>
